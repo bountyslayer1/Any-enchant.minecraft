@@ -23,3 +23,11 @@ jobs:
         with:
           name: anyenchant-${{ matrix.mc }}
           path: mod/build/libs/*.jar
+  bundle:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/upload-artifact/merge@v4
+        with:
+          name: all-jars
+          pattern: anyenchant-*
